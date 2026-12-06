@@ -3,78 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HASHIR EBOOK STORE - The Art Of Video Editing</title>
+<title>Premium Ebook Store</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#0f172a;color:white;overflow-x:hidden}
-header{text-align:center;padding:35px 15px 10px;position:relative;z-index:10}
-header h1{font-size:42px;font-weight:900;letter-spacing:1px}
-header h1 span{color:#facc15}
-header p{color:#cbd5e1;margin-top:8px;font-size:16px}
-.badge{display:inline-block;background:#facc15;color:black;padding:6px 14px;border-radius:20px;font-weight:800;font-size:13px;margin-top:12px}
-.section{padding:20px 15px 60px;position:relative;z-index:10}
-.section h2{font-size:22px;margin-bottom:15px}
-.card{background:white;color:#111;border-radius:18px;overflow:hidden;max-width:420px;margin:0 auto;box-shadow:0 20px 40px rgba(0,0,0,.4)}
-.card img{width:100%;height:280px;object-fit:cover}
-.card-body{padding:18px}
-.card-body h3{font-size:22px}
-.card-body p{color:#64748b;font-size:14px;margin:8px 0}
-.price{font-size:26px;font-weight:900}
-.price s{color:#94a3b8;font-size:16px}
-.btn{display:block;text-align:center;background:#22c55e;color:white;text-decoration:none;padding:14px;border-radius:12px;font-weight:800;margin-top:15px;font-size:17px}
-.btn2{display:block;text-align:center;background:#111;color:white;text-decoration:none;padding:12px;border-radius:12px;font-weight:700;margin-top:10px}
-.float-area{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-.book{position:absolute;bottom:-80px;font-size:42px;animation:up linear infinite;opacity:.9}
-@keyframes up{
-  0%{transform:translateY(0) rotate(0deg);opacity:0}
-  10%{opacity:1}
-  100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
-}
-.cloud{position:absolute;font-size:50px;opacity:.25;animation:cloud 18s linear infinite}
-@keyframes cloud{from{left:-80px}to{left:110%}}
-footer{text-align:center;padding:20px;color:#94a3b8;font-size:13px;position:relative;z-index:10}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#0f0f1a;color:white;text-align:center;padding:20px}
+  .container{max-width:500px;margin:auto}
+  .book-3d{width:280px;animation:floatRotate 5s ease-in-out infinite;transform-style:preserve-3d;border-radius:15px;box-shadow:0 25px 50px rgba(0,0,0,0.6)}
+  @keyframes floatRotate{
+    0%{transform:perspective(800px) rotateY(-12deg) translateY(0)}
+    50%{transform:perspective(800px) rotateY(12deg) translateY(-15px)}
+    100%{transform:perspective(800px) rotateY(-12deg) translateY(0)}
+  }
+  .price-box{background:#1e1e32;padding:20px;border-radius:15px;margin:20px 0;text-align:left}
+  .price-box p{display:flex;justify-content:space-between;margin:10px 0;font-size:18px}
+  .total{border-top:1px dashed #555;padding-top:10px;font-weight:bold;font-size:22px;color:#25D366}
+  input,textarea{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:none;outline:none}
+  .btn{background:#25D366;color:white;padding:16px;width:100%;border:none;border-radius:12px;font-size:19px;font-weight:bold;cursor:pointer}
+  .receipt-note{background:#fff3cd;color:#333;padding:12px;border-radius:10px;margin-top:15px;font-size:14px}
 </style>
 </head>
 <body>
-<div class="float-area" id="floatArea"></div>
-<header>
-<h1>HASHIR <span>EBOOK STORE</span> 📚</h1>
-<p>Video Editing Seekho - Pro Bano!</p>
-<div class="badge">🔥 TRENDING BOOKS</div>
-</header>
-<div class="section">
-<h2>📚 Trending Books</h2>
-<div class="card">
-<img src="book.jpg" alt="Book">
-<div class="card-body">
-<h3>The Art Of Video Editing</h3>
-<p>Edition 1 • Complete Guide • Urdu + English</p>
-<div><span class="price">Rs 999</span> <s>Rs 1,999</s></div>
-<a class="btn" href="https://wa.me/923390017430?text=Assalam-o-Alaikum! Mujhe The Art Of Video Editing Book Chahiye - Rs 999">Buy Now on WhatsApp 🟢</a>
-<a class="btn2" href="#">View Details</a>
+<div class="container">
+  <h1>🔥 Premium Ebook 🔥</h1>
+  <p style="margin:10px 0;color:#aaa">Limited Time Offer - Order Now</p>
+  <img class="book-3d" src="https://via.placeholder.com/280x400" alt="Book Cover">
+  <div class="price-box">
+    <p><span>📚 Book Price:</span><span>Rs. 999</span></p>
+    <p><span>🚚 Delivery Charges:</span><span>Rs. 250</span></p>
+    <p class="total"><span>Total:</span><span>Rs. 1249</span></p>
+  </div>
+  <h3>📝 Order Form - Receipt ke liye</h3>
+  <input type="text" id="name" placeholder="Apna Poora Naam Likhen">
+  <input type="text" id="address" placeholder="Poora Address Likhen">
+  <input type="text" id="city" placeholder="Sheher Ka Naam">
+  <textarea id="note" placeholder="Koi Note (Optional)"></textarea>
+  <button class="btn" onclick="orderNow()">📩 Order Confirm Karen - WhatsApp Par Receipt Bhejen</button>
+  <div class="receipt-note">✅ Order karne ke baad aapko WhatsApp par <b>Receipt / Order Confirmation</b> mil jayegi. Payment ka screenshot wahan bhej dein.</div>
 </div>
-</div>
-</div>
-<footer>Made with ❤️ by HASHIR • © 2026 HASHIR EBOOK STORE</footer>
 <script>
-const area=document.getElementById('floatArea');
-const emojis=['📕','📗','📘','📙','📓','📚','📖'];
-for(let i=0;i<18;i++){
-  let s=document.createElement('div');
-  s.className='book';
-  s.innerText=emojis[Math.floor(Math.random()*emojis.length)];
-  s.style.left=Math.random()*95+'%';
-  s.style.animationDuration=(6+Math.random()*8)+'s';
-  s.style.animationDelay=(Math.random()*8)+'s';
-  s.style.fontSize=(28+Math.random()*35)+'px';
-  area.appendChild(s);
-}
-for(let i=0;i<4;i++){
-  let c=document.createElement('div');
-  c.className='cloud';c.innerText='☁️';
-  c.style.top=(Math.random()*60)+'%';
-  c.style.animationDelay=(i*5)+'s';
-  area.appendChild(c);
+function orderNow(){
+  let name = document.getElementById('name').value;
+  let address = document.getElementById('address').value;
+  let city = document.getElementById('city').value;
+  if(!name || !address){ alert('Bhai Naam aur Address to likho!'); return; }
+  let myNum = "923390017430";
+  let msg = "Assalam-o-Alaikum! Mujhe Ebook Order Karni Hai%0A%0A" +
+  "📚 Book: Rs. 999%0A🚚 Delivery: Rs. 250%0A💰 Total: Rs. 1249%0A%0A" +
+  "👤 Naam: " + name + "%0A📍 Address: " + address + ", " + city + "%0A%0A" +
+  "Mujhe Receipt / Order Confirmation Bhej Dein. Shukriya!";
+  window.open("https://wa.me/" + myNum + "?text=" + msg, "_blank");
 }
 </script>
 </body>
