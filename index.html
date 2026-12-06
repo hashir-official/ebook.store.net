@@ -41,12 +41,12 @@
     <p class="total"><span>Total:</span><span>Rs. 1249</span></p>
     <p style="font-size:13px;color:#aaa;justify-content:center">Order Now & Get It In 24 Hours!</p>
   </div>
-  <h3>📝 Order Form - Receipt ke liye</h3>
-  <input type="text" id="name" placeholder="Apna Poora Naam Likhen">
-  <input type="text" id="address" placeholder="Poora Address Likhen">
-  <input type="text" id="city" placeholder="Sheher Ka Naam">
-  <button class="btn" onclick="orderNow()">📩 Order Confirm Karen - WhatsApp Par Receipt Bhejen</button>
-  <div class="receipt-note">✅ Order karne ke baad aapko WhatsApp par <b>Order Number & Receipt</b> mil jayegi.</div>
+  <h3>📝 Order Form - For Receipt</h3>
+  <input type="text" id="name" placeholder="Enter Your Full Name">
+  <input type="text" id="address" placeholder="Enter Your Full Address">
+  <input type="text" id="city" placeholder="Enter Your City Name">
+  <button class="btn" onclick="orderNow()">📩 Confirm Order - Get Receipt on WhatsApp</button>
+  <div class="receipt-note">✅ After ordering, you will receive your <b>Order Number & Receipt</b> on WhatsApp.</div>
   <p style="margin-top:15px;font-size:13px;color:#aaa">📧 HashirAbdullah421@gmail.com<br>📱 0339 0017430</p>
 </div>
 <script>
@@ -54,13 +54,13 @@ function orderNow(){
   let name=document.getElementById('name').value;
   let address=document.getElementById('address').value;
   let city=document.getElementById('city').value;
-  if(!name||!address){alert('Bhai Naam aur Address to likho!');return;}
+  if(!name||!address){alert('Please enter your Name and Address!');return;}
   let myNum="923390017430";
   let orderNo = "MH-" + Math.floor(1000 + Math.random()*9000);
-  let msg="Assalam-o-Alaikum! Mujhe Ebook Order Karni Hai%0A%0A"+
-  "🧾 Order No: "+orderNo+"%0A📚 Book: The Art Of Video Editing%0A📚 Book: Rs. 999%0A🚚 Delivery: Rs. 250%0A💰 Total: Rs. 1249%0A💳 Payment: 50% Advance / 50% COD%0A%0A"+
-  "👤 Naam: "+name+"%0A📍 Address: "+address+", "+city+"%0A%0A"+
-  "Mujhe Receipt Bhej Dein. Shukriya!";
+  let msg="Assalam-o-Alaikum! I Want To Order The Ebook%0A%0A"+
+  "🧾 Order No: "+orderNo+"%0A📚 Book: The Art Of Video Editing%0A📚 Book Price: Rs. 999%0A🚚 Delivery: Rs. 250%0A💰 Total: Rs. 1249%0A💳 Payment: 50% Advance / 50% COD%0A%0A"+
+  "👤 Name: "+name+"%0A📍 Address: "+address+", "+city+"%0A%0A"+
+  "Please Send Me The Receipt. Thank You!";
   window.open("https://wa.me/"+myNum+"?text="+msg,"_blank");
 }
 </script>
