@@ -6,50 +6,75 @@
 <title>The Art Of Video Editing - By Muhammad Hashir</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{
-    background: #0f0f1a url('book.jpg') no-repeat center center fixed;
-    background-size: cover;
-    color:white;text-align:center;padding:20px
-  }
+  body{background:#0f0f1a url('book.jpg') no-repeat center center fixed;background-size:cover;color:white;text-align:center;padding:20px}
   body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.82);z-index:-1}
   .container{max-width:500px;margin:auto}
+  /* Landing Page */
+  #landing{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+  #landing h1{font-size:38px;line-height:1.1}
+  #landing .book-3d{width:280px;margin:20px 0;animation:floatRotate 5s ease-in-out infinite;border-radius:15px;box-shadow:0 25px 50px rgba(0,0,0,0.7)}
+  .enter-btn{background:#FFC107;color:#000;padding:18px 40px;border:none;border-radius:50px;font-size:22px;font-weight:bold;cursor:pointer;box-shadow:0 10px 30px rgba(255,193,7,0.4);margin-top:10px}
+  .enter-btn:hover{transform:scale(1.05)}
+  /* Store Page - Pehle Chupa Hua */
+  #store{display:none}
   .book-3d{width:300px;animation:floatRotate 5s ease-in-out infinite;border-radius:15px;box-shadow:0 25px 50px rgba(0,0,0,0.7)}
-  @keyframes floatRotate{
-    0%{transform:perspective(800px) rotateY(-12deg) translateY(0)}
-    50%{transform:perspective(800px) rotateY(12deg) translateY(-15px)}
-    100%{transform:perspective(800px) rotateY(-12deg) translateY(0)}
-  }
+  @keyframes floatRotate{0%{transform:perspective(800px) rotateY(-12deg) translateY(0)}50%{transform:perspective(800px) rotateY(12deg) translateY(-15px)}100%{transform:perspective(800px) rotateY(-12deg) translateY(0)}}
   .price-box{background:#1e1e32;padding:20px;border-radius:15px;margin:20px 0;text-align:left;border:1px solid #333}
   .price-box p{display:flex;justify-content:space-between;margin:10px 0;font-size:18px}
   .total{border-top:1px dashed #555;padding-top:10px;font-weight:bold;font-size:22px;color:#25D366}
-  input,textarea{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:none;outline:none}
+  input{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:none;outline:none}
   .btn{background:#25D366;color:white;padding:16px;width:100%;border:none;border-radius:12px;font-size:19px;font-weight:bold;cursor:pointer}
   .badge{background:#FFC107;color:#000;padding:8px 15px;border-radius:20px;font-weight:bold;display:inline-block;margin:10px 0}
   .receipt-note{background:#fff3cd;color:#333;padding:12px;border-radius:10px;margin-top:15px;font-size:14px}
+  .back{color:#aaa;font-size:13px;margin-top:15px;cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
 <div class="container">
-  <h1>THE ART OF<br>VIDEO EDITING</h1>
-  <p style="color:#FFC107;font-weight:bold">EDITION 1 & EDITION 2</p>
-  <div class="badge">50% ADVANCE | 50% CASH ON DELIVERY</div>
-  <p style="margin:5px 0;color:#aaa">By Muhammad Hashir</p>
-  <img class="book-3d" src="book.jpg" alt="Book Cover">
-  <div class="price-box">
-    <p><span>📚 Book Price:</span><span>Rs. 999</span></p>
-    <p><span>🚚 Delivery Charges:</span><span>Rs. 250</span></p>
-    <p class="total"><span>Total:</span><span>Rs. 1249</span></p>
-    <p style="font-size:13px;color:#aaa;justify-content:center">Order Now & Get It In 24 Hours!</p>
+
+  <!-- PAGE 1: ENTER SCREEN -->
+  <div id="landing">
+    <h1>THE ART OF<br>VIDEO EDITING</h1>
+    <p style="color:#FFC107;font-weight:bold;margin-top:8px">EDITION 1 & EDITION 2</p>
+    <p style="color:#aaa;margin-top:5px">By Muhammad Hashir</p>
+    <img class="book-3d" src="book.jpg" alt="Book Cover">
+    <button class="enter-btn" onclick="enterStore()">ENTER THE STORE →</button>
+    <p style="margin-top:15px;color:#aaa;font-size:14px">Order Now & Get It In 24 Hours!</p>
   </div>
-  <h3>📝 Order Form - For Receipt</h3>
-  <input type="text" id="name" placeholder="Enter Your Full Name">
-  <input type="text" id="address" placeholder="Enter Your Full Address">
-  <input type="text" id="city" placeholder="Enter Your City Name">
-  <button class="btn" onclick="orderNow()">📩 Confirm Order - Get Receipt on WhatsApp</button>
-  <div class="receipt-note">✅ After ordering, you will receive your <b>Order Number & Receipt</b> on WhatsApp.</div>
-  <p style="margin-top:15px;font-size:13px;color:#aaa">📧 HashirAbdullah421@gmail.com<br>📱 0339 0017430</p>
+
+  <!-- PAGE 2: STORE -->
+  <div id="store">
+    <h1>THE ART OF<br>VIDEO EDITING</h1>
+    <p style="color:#FFC107;font-weight:bold">EDITION 1 & EDITION 2</p>
+    <div class="badge">50% ADVANCE | 50% CASH ON DELIVERY</div>
+    <img class="book-3d" src="book.jpg" alt="Book Cover" style="width:260px;margin-top:10px">
+    <div class="price-box">
+      <p><span>📚 Book Price:</span><span>Rs. 999</span></p>
+      <p><span>🚚 Delivery Charges:</span><span>Rs. 250</span></p>
+      <p class="total"><span>Total:</span><span>Rs. 1249</span></p>
+      <p style="font-size:13px;color:#aaa;justify-content:center">Order Now & Get It In 24 Hours!</p>
+    </div>
+    <h3>📝 Order Form - For Receipt</h3>
+    <input type="text" id="name" placeholder="Enter Your Full Name">
+    <input type="text" id="address" placeholder="Enter Your Full Address">
+    <input type="text" id="city" placeholder="Enter Your City Name">
+    <button class="btn" onclick="orderNow()">📩 Confirm Order - Get Receipt on WhatsApp</button>
+    <div class="receipt-note">✅ After ordering, you will receive your <b>Order Number & Receipt</b> on WhatsApp.</div>
+    <p style="margin-top:15px;font-size:13px;color:#aaa">📧 HashirAbdullah421@gmail.com<br>📱 0339 0017430</p>
+    <p class="back" onclick="goBack()">← Back</p>
+  </div>
+
 </div>
 <script>
+function enterStore(){
+  document.getElementById('landing').style.display='none';
+  document.getElementById('store').style.display='block';
+  window.scrollTo(0,0);
+}
+function goBack(){
+  document.getElementById('store').style.display='none';
+  document.getElementById('landing').style.display='flex';
+}
 function orderNow(){
   let name=document.getElementById('name').value;
   let address=document.getElementById('address').value;
