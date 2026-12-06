@@ -25,7 +25,7 @@ header p{font-size:13px;opacity:.9}
 /* 2 - BOOK BACKGROUND SECTION */
 .hero{
   position:relative;
-  background:url('WhatsApp Image 2026-12-05...') center/cover no-repeat;
+  background:url('WhatsApp Image 2026-12-05 at 10.28.49 PM.jpeg') center/cover no-repeat;
   min-height:520px;
   display:flex;align-items:flex-end;justify-content:center;
 }
