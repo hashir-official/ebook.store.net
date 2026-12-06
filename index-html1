@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HASHIR EBOOK STORE - The Art Of Video Editing</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0a1a3a;color:white}
+
+/* 1 - WELCOME */
+#welcome{position:fixed;inset:0;background:linear-gradient(135deg,#0a2a6b,#c00000);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;cursor:pointer}
+#welcome h1{font-size:42px;line-height:1.2;color:white}
+#welcome h1 span{color:#ffcc00}
+#welcome p{color:#ddd;margin-top:12px}
+#welcome button{margin-top:25px;background:white;color:#c00000;border:none;padding:14px 35px;border-radius:50px;font-size:17px;font-weight:800;cursor:pointer}
+#welcome.hide{display:none}
+
+/* HEADER */
+header{background:#0a2a6b;text-align:center;padding:20px 15px;border-bottom:4px solid #c00000}
+header h1{font-size:30px}
+header h1 span{color:#ff2a2a}
+header p{font-size:13px;opacity:.9}
+
+/* 2 - BOOK BACKGROUND SECTION */
+.hero{
+  position:relative;
+  background:url('book.jpg') center/cover no-repeat;
+  min-height:520px;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to top, rgba(4,18,46,.95) 10%, rgba(4,18,46,.2) 60%, rgba(4,18,46,.1))}
+.hero-box{position:relative;z-index:2;text-align:center;padding:25px 20px;width:100%}
+.hero-box h2{font-size:28px;line-height:1.2;text-shadow:0 2px 10px black}
+.hero-box h2 span{color:#ffcc00}
+.hero-box p{margin:10px 0;font-size:14px}
+.hero-btn{display:inline-block;background:#c00000;color:white;text-decoration:none;padding:13px 30px;border-radius:50px;font-weight:800;margin:8px 5px}
+.hero-btn.blue{background:#0a2a6b;border:1px solid white}
+
+/* SLIDER */
+.slider{max-width:520px;margin:20px auto;background:white;color:#111;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3);border-top:6px solid #c00000}
+.slide{display:none;text-align:center;padding:20px;animation:slide .5s}
+.slide.active{display:block}
+@keyframes slide{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+.slide h3{font-size:22px;color:#0a2a6b}
+.slide p{font-size:14px;color:#555;line-height:1.6;margin-top:6px}
+.price{margin:12px 0;font-size:21px;font-weight:800;color:#c00000}
+.price s{color:#999;font-size:14px}
+.btn{display:block;background:#0a2a6b;color:white;text-decoration:none;padding:13px;border-radius:50px;font-weight:700;margin-top:10px}
+.btn.red{background:#c00000}
+.controls{display:flex;justify-content:space-between;padding:0 20px 15px;gap:10px}
+.controls button{flex:1;padding:12px;border:none;border-radius:50px;font-weight:800;cursor:pointer;font-size:15px}
+.prev{background:#e0e0e0}
+.next{background:#c00000;color:white}
+.dots{text-align:center;padding-bottom:15px;font-size:20px;letter-spacing:5px;color:#0a2a6b}
+
+/* INFO */
+.info{max-width:520px;margin:10px auto 25px;background:white;color:#111;padding:22px;border-radius:16px;text-align:center}
+.info h3{color:#c00000;margin-bottom:6px}
+.info p{font-size:14px;line-height:1.7}
+.info a{color:#0a2a6b;font-weight:800;text-decoration:none;font-size:17px}
+.pay{background:#fff3cd;border:1px solid #ffcc00;padding:12px;border-radius:10px;margin-top:12px;font-size:13px;font-weight:700;color:#333}
+footer{text-align:center;padding:15px;font-size:12px;color:#aaa;background:#04122e}
+</style>
+</head>
+<body>
+
+<div id="welcome" onclick="enter()">
+<h1>WELCOME TO<br><span>HASHIR EBOOK STORE</span></h1>
+<p>By Muhammad Hashir - The Art Of Video Editing</p>
+<button>CLICK TO ENTER →</button>
+<p style="margin-top:12px;font-size:12px;">📍 FG COLONY SHAMI ROAD PESHAWAR</p>
+</div>
+
+<header>
+<h1>HASHIR <span>EBOOK STORE</span></h1>
+<p>By Muhammad Hashir | Peshawar, Pakistan</p>
+</header>
+
+<!-- BOOK BACKGROUND -->
+<div class="hero">
+  <div class="hero-box">
+    <h2>THE ART OF<br><span>VIDEO EDITING</span><br>EDITION 1 & EDITION 2</h2>
+    <p>BOOKS ARE AVAILABLE NOW! Order Now & Get It In 24 Hours!</p>
+    <a class="hero-btn" href="https://wa.me/923390017430?text=I%20want%20to%20order%20The%20Art%20Of%20Video%20Editing">ORDER NOW →</a>
+    <a class="hero-btn blue" href="#books">VIEW BOOKS ↓</a>
+  </div>
+</div>
+
+<!-- SLIDER -->
+<div class="slider" id="books">
+  <div class="slide active">
+    <h3>📘 EDITION 1</h3>
+    <p>The Art Of Video Editing - Edition 1<br>A Complete Course Book By Muhammad Hashir.<br>Learn, Edit, Create & Inspire!</p>
+    <div class="price">Rs 999 <s>Rs 1999</s></div>
+    <a class="btn" href="https://wa.me/923390017430?text=I%20want%20to%20buy%20Edition%201">Buy Edition 1 On WhatsApp</a>
+  </div>
+  <div class="slide">
+    <h3>📗 EDITION 2</h3>
+    <p>The Art Of Video Editing - Edition 2<br>Advanced Editing, Effects & Professional Tricks.<br>By Muhammad Hashir</p>
+    <div class="price">Rs 999 <s>Rs 1999</s></div>
+    <a class="btn red" href="https://wa.me/923390017430?text=I%20want%20to%20buy%20Edition%202">Buy Edition 2 On WhatsApp</a>
+  </div>
+  <div class="slide">
+    <h3>🔥 COMBO OFFER - BOTH BOOKS</h3>
+    <p>Edition 1 + Edition 2 Dono Ek Sath!<br>Best Deal - Complete Video Editing Course.</p>
+    <div class="price">Rs 1499 <s>Rs 3998</s></div>
+    <a class="btn" href="https://wa.me/923390017430?text=I%20want%20to%20buy%20Combo%20Edition%201%20%2B%202">Buy Combo On WhatsApp</a>
+  </div>
+  <div class="controls">
+    <button class="prev" onclick="change(-1)">← Prev</button>
+    <button class="next" onclick="change(1)">Next →</button>
+  </div>
+  <div class="dots" id="dots">● ○ ○</div>
+</div>
+
+<div class="info">
+<h3>📍 OUR ADDRESS</h3>
+<p>FG COLONY SHAMI ROAD PESHAWAR<br>HASSAN ABAD GHARI</p>
+<br>
+<h3>📞 CONTACT</h3>
+<a href="tel:03390017430">0339 0017430</a><br>
+<p style="margin-top:6px;">📧 HashirAbdullah421@gmail.com</p>
+<div class="pay">💰 50% ADVANCE PAYMENT | 50% CASH ON DELIVERY<br>✅ Get Instant Order Number & Receipt</div>
+<br>
+<a href="https://wa.me/923390017430" style="display:inline-block;background:#25D366;color:white;padding:11px 28px;border-radius:50px;text-decoration:none;">WhatsApp Karein 💬</a>
+</div>
+
+<footer>© 2026 HASHIR EBOOK STORE - By Muhammad Hashir<br>M HASHIR DIGITAL STUDIO</footer>
+
+<script>
+function enter(){document.getElementById('welcome').classList.add('hide');}
+let cur=0; let slides=document.querySelectorAll('.slide');
+function show(n){ if(n>=slides.length) cur=0; if(n<0) cur=slides.length-1; slides.forEach(s=>s.classList.remove('active')); slides[cur].classList.add('active'); let d=""; slides.forEach((_,i)=>{d+=(i==cur?"● ":"○ ")}); document.getElementById('dots').innerText=d; }
+function change(n){cur+=n; show(cur);}
+</script>
+</body>
+</html>
