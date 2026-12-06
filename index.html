@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAAD STORE ✨ - 2AM Edition</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#000;color:#fff;overflow-x:hidden}
+#particleCanvas{position:fixed;inset:0;z-index:1}
+#introUI{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:40px;pointer-events:none}
+#introUI h1{font-size:28px;letter-spacing:2px;text-shadow:0 0 20px #fff}
+#introUI p{color:#aaa;margin:5px 0 15px}
+#enterBtn{pointer-events:auto;background:#fff;color:#000;border:none;padding:15px 40px;border-radius:50px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 0 30px #fff;animation:pulse 1.5s infinite;display:none}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
+#topText{position:fixed;top:15px;left:0;right:0;text-align:center;z-index:10}
+#topText b{font-size:22px}
+#topText span{color:#a3ff00;font-size:14px;display:block}
+#main{display:none;padding:20px;max-width:1100px;margin:0 auto;position:relative;z-index:20;background:#000}
+header{text-align:center;padding:20px 0}
+.logo{font-size:46px;font-weight:900}.logo span{background:#fff;color:#000;padding:0 10px;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:20px}
+.card{background:#fff;color:#111;border-radius:18px;overflow:hidden;animation:slide .6s both}
+.card:nth-child(2){animation-delay:.15s}.card:nth-child(3){animation-delay:.3s}.card:nth-child(4){animation-delay:.45s}.card:nth-child(5){animation-delay:.6s}.card:nth-child(6){animation-delay:.75s}
+@keyframes slide{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:translateY(0)}}
+.card-img{height:130px;display:flex;align-items:center;justify-content:center;font-size:65px;filter:grayscale(1);background:#ddd}
+.card-body{padding:13px}.buy{display:block;text-align:center;background:#000;color:#fff;text-decoration:none;padding:11px;border-radius:10px;font-weight:800;margin-top:10px}
+#mouseBlocks{position:fixed;inset:0;z-index:9999;pointer-events:none}
+.block{position:absolute;width:8px;height:8px;background:#fff;box-shadow:0 0 8px #fff}
+</style>
+</head>
+<body>
+
+<div id="topText"><b>My brain at 2am</b><span>let's do something unnecessary..</span></div>
+<canvas id="particleCanvas"></canvas>
+
+<div id="introUI">
+  <h1 id="statusText">SAAD STORE LOADING...</h1>
+  <p id="statusSub">Particles jama ho rahe hain...</p>
+  <button id="enterBtn" onclick="enterStore()">🛒 ENTER STORE →</button>
+</div>
+
+<div id="mouseBlocks"></div>
+
+<div id="main">
+  <header><div class="logo">SAAD <span>STORE ✨</span></div><p style="color:#aaa">Black & White • 2AM Viral Edition • Instant on WhatsApp</p></header>
+  <div class="grid">
+    <div class="card"><div class="card-img">🧠</div><div class="card-body"><h3>Mindset Mastery</h3><p>⭐ 4.9 • Rs 299 <s>999</s></p><a class="buy" href="https://wa.me/923361841885?text=Mujhe Mindset chahiye" target="_blank">Buy on WhatsApp</a></div></div>
+    <div class="card"><div class="card-img">💰</div><div class="card-body"><h3>Money Making Secrets</h3><p>⭐ 4.8 • Rs 349 <s>1299</s></p><a class="buy" href="https://wa.me/923361841885?text=Mujhe Money Secrets chahiye" target="_blank">Buy on WhatsApp</a></div></div>
+    <div class="card"><div class="card-img">📚</div><div class="card-body"><h3>Islamic Pack (50 Books)</h3><p>⭐ 5.0 • Rs 499 <s>1999</s></p><a class="buy" href="https://wa.me/923361841885?text=Mujhe Islamic Pack chahiye" target="_blank">Buy on WhatsApp</a></div></div>
+    <div class="card"><div class="card-img">💪</div><div class="card-body"><h3>Self Confidence</h3><p>⭐ 4.9 • Rs 249 <s>899</s></p><a class="buy" href="https://wa.me/923361841885?text=Mujhe Confidence chahiye" target="_blank">Buy on WhatsApp</a></div></div>
+    <div class="card"><div class="card-img">🎓</div><div class="card-body"><h3>Study Hacks</h3><p>⭐ 4.7 • Rs 199 <s>799</s></p><a class="buy" href="https://wa.me/923361841885?text=Mujhe Study Hacks chahiye" target="_blank">Buy on WhatsApp</a></div></div>
+    <div class="card"><div class="card-img">🚀</div><div class="card-body"><h3>Business Bundle (100+)</h3><p>⭐ 5.0 • Rs 999 <s>4999</s></p><a class="buy" href="https://wa.me/923361841885?text=Mujhe Business Bundle chahiye" target="_blank">Buy on WhatsApp</a></div></div>
+  </div>
+  <p style="text-align:center;color:#888;margin:25px 0">© 2026 SAAD STORE • WhatsApp: 0336-1841885</p>
+</div>
+
+<script>
+let canvas=document.getElementById('particleCanvas');
+let ctx=canvas.getContext('2d');
+canvas.width=innerWidth; canvas.height=innerHeight;
+let particles=[]; let targets=[]; let phase=0;
+
+// Text se particles ke targets banao
+function makeTextTargets(text, fontSize){
+  let off=document.createElement('canvas'); off.width=canvas.width; off.height=canvas.height;
+  let octx=off.getContext('2d'); octx.fillStyle='#fff'; octx.font=`900 ${fontSize}px Arial`; octx.textAlign='center'; octx.textBaseline='middle';
+  octx.fillText(text, canvas.width/2, canvas.height/2 - 20);
+  let data=octx.getImageData(0,0,canvas.width,canvas.height).data;
+  targets=[];
+  for(let y=0;y<canvas.height;y+=5){ for(let x=0;x<canvas.width;x+=5){ if(data[(y*canvas.width+x)*4+3]>128){ targets.push({x,y}) } } }
+  // Agar zyada ho to kam karo
+  if(targets.length>3500) targets=targets.filter((_,i)=>i%2==0);
+}
+function makeCircleTargets(){
+  targets=[]; let cx=canvas.width/2, cy=canvas.height/2-20, r=Math.min(canvas.width,canvas.height)*0.28;
+  for(let i=0;i<1800;i++){ let a=Math.random()*Math.PI*2, rr=Math.sqrt(Math.random())*r; targets.push({x:cx+Math.cos(a)*rr, y:cy+Math.sin(a)*rr}) }
+}
+function initParticles(){
+  for(let i=0;i<3500;i++){ particles.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, vx:(Math.random()-.5)*2, vy:(Math.random()-.5)*2, size:1+Math.random()*1.8, tx:0, ty:0}) }
+}
+function setTargets(){
+  particles.forEach((p,i)=>{ let t=targets[i%targets.length]; p.tx=t.x; p.ty=t.y });
+}
+makeCircleTargets(); initParticles(); setTargets();
+let statusText=document.getElementById('statusText');
+let statusSub=document.getElementById('statusSub');
+
+// Phases: 0=Circle, 1=SAAD, 2=SAAD STORE, 3=Show Button + Fireworks
+setTimeout(()=>{ makeTextTargets('SAAD', Math.min(canvas.width*0.22,180)); setTargets(); statusText.innerText='SAAD...'; statusSub.innerText='And somehow it turned interesting..'; },2500);
+setTimeout(()=>{ makeTextTargets('SAAD STORE', Math.min(canvas.width*0.14,110)); setTargets(); statusText.innerText='SAAD STORE ✨'; statusSub.innerText='Particles ne naam bana diya!'; },5500);
+setTimeout(()=>{ document.getElementById('enterBtn').style.display='block'; statusSub.innerText='Ab ENTER dabao! 🎆'; startFireworks(); },8500);
+
+// Fireworks
+let fireworks=[];
+function startFireworks(){ setInterval(()=>{ if(document.getElementById('main').style.display=='block') return; let x=Math.random()*canvas.width, y=Math.random()*canvas.height*0.4; for(let i=0;i<40;i++){ fireworks.push({x,y,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6-2,life:1,color:['#fff','#ff0','#f0f','#0ff'][Math.floor(Math.random()*4)]}) } },900); }
+function animate(){
+  ctx.fillStyle='rgba(0,0,0,0.22)'; ctx.fillRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    // Target ki taraf jao
+    p.x += (p.tx-p.x)*0.04 + (Math.random()-.5)*0.6;
+    p.y += (p.ty-p.y)*0.04 + (Math.random()-.5)*0.6;
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill();
+  });
+  // Fireworks draw
+  fireworks.forEach((f,i)=>{ f.x+=f.vx; f.y+=f.vy; f.vy+=0.05; f.life-=0.015; ctx.fillStyle=f.color; ctx.globalAlpha=Math.max(f.life,0); ctx.fillRect(f.x,f.y,3,3); ctx.globalAlpha=1; if(f.life<=0) fireworks.splice(i,1); });
+  requestAnimationFrame(animate);
+}
+animate();
+
+function enterStore(){
+  document.getElementById('topText').style.display='none';
+  document.getElementById('introUI').style.display='none';
+  canvas.style.display='none';
+  document.getElementById('main').style.display='block';
+  window.scrollTo(0,0);
+}
+
+// Mouse Blocks - Mouse pe hi
+let mouseX=0, mouseY=0; let blocksContainer=document.getElementById('mouseBlocks');
+let orbit=[];
+for(let i=0;i<12;i++){ let d=document.createElement('div'); d.className='block'; blocksContainer.appendChild(d); orbit.push({el:d,angle:i*(Math.PI*2/12),dist:20+Math.random()*20}) }
+document.addEventListener('mousemove',e=>{ mouseX=e.clientX; mouseY=e.clientY; });
+function animateBlocks(){
+  orbit.forEach((b,i)=>{ b.angle+=0.05; let x=mouseX+Math.cos(b.angle)*b.dist; let y=mouseY+Math.sin(b.angle)*b.dist; b.el.style.left=x+'px'; b.el.style.top=y+'px'; b.el.style.transform=`rotate(${Date.now()/10+i*20}deg)` });
+  requestAnimationFrame(animateBlocks);
+}
+animateBlocks();
+window.addEventListener('resize',()=>{canvas.width=innerWidth; canvas.height=innerHeight});
+</script>
+</body>
+</html>
